@@ -1,0 +1,56 @@
+
+
+// JSON vs BSON:
+
+/* Ans: 
+    JSON:
+    - JSON (Jvascript Object Notation) is a format used to exchange data between client and server.
+    - It similarly looks like a javascript object. But the difference is the key name is wrapped within double quetes followed a colon and assigned value.
+    - Also enclosed within a opening and closing curly brackets.
+
+    BSON:
+    - Binary JSON.
+    - MongoDB used to store data internally in BSON format.
+*/
+
+
+
+
+
+
+// _id and Objectid
+
+/* Ans:
+    _id :
+    - The default auto generated first primary key kind of field within every document or record in MongoDB database.
+    - MongoDB auto generate this.
+
+    ObjectId:
+    - The ObjectId is the 12 byte auto generated and unique value assigned to each _id field.
+*/
+
+
+
+
+
+
+
+// V-I-M-P
+
+// What is WiredTiger Storage Engine?
+
+/* Ans:
+    - The WiredTiger Storage Engine is the default high performance storage engine that MongoDB used to store data, read, modify, and manipulate (explain CRUD).
+    - Its a powerfull engine that make MongoDB powerfull like multiple user simultaneosly access multiple documents and perform operations.
+*/
+
+
+
+
+
+// What are Schema's in MongoDB ?
+
+/*
+    - Schemas or models are the structure for each documents or records of MongoDB that we are defining before storing or inserting data within our back-end application.
+    - Like we are deciding for each field of document/record like what type of data it will hold or store.
+*/

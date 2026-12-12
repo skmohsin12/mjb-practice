@@ -1,0 +1,395 @@
+
+
+
+Tailwind CSS:
+
+    - Tailwind CSS is a CSS framework allows us to write CSS or styles directly within JSX or within className="" attribute of JSX without any external CSS Files. 
+    - Behind the scene when application is rendering on UI or Browser or we build our application then for the tailwind classes or styles we provided it generated file or write plane CSS. In this way behind the scene it works.
+    - FYI while development when you used tailwind classes like flex flex-col. Behind the scene there was already written css for all its classes.
+    - For Exmaple:
+    .flex{
+        display: flex;
+    };
+
+    .flex-col {
+        flex-direction: column;
+    }
+
+
+    - Benefits:
+    1. No need of maintain so many .css files for all the components of application.
+    2. For all the jsx elements even nested elements we can directly write styles - no need to maintain parent or child elements class-names conventions.
+    3. It useses short naming conventions for class names for styling like text-lg, flex, flex-col, items-center, etc.
+
+
+
+
+
+
+
+
+
+
+
+
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+Note: While explaining about mui, and-design, bootstrap, use word ready made, customizeable, good looking components library from there we can directly import and use within our application. like this.
+
+ready-made use word instead or already created.
+
+
+
+Material UI :
+
+    - Material UI is a open-source React components library. It provide ready-made and customizeable multiple elements like buttons, menus, text-fields, modals, and many others required to build a perfect application.
+    - MUI is specially design for React applications only and we cant use it with other javascript libraries and frameworks.
+
+
+    Theme Provider:
+        - With the help of material UI's theme provider we can inject a custom theme object within entire application. Later on the application can use them. Like we define primary/secondary colors, etc.
+        - First we have to create theme object using its createTheme and then using its themeProvider we can inject the theme object within entire applicaiton.
+        - Just FYI we can also make if our applicaiton needs to toggle between light and dark modes.
+        
+        - Example:
+
+
+import { createTheme, themeProvider } from '@mui/material/styles';
+
+
+
+// create Theme object
+
+const theme = createTheme({
+    pallete: {
+        primary: {
+            main : '#2e7d32'
+        },
+        secondary: {
+            main: '#ff9800'
+        },
+    },
+    typograpy: {
+        fontFamily: 'Georgia, serif',
+    },
+});
+
+
+
+const App(){
+    return(
+        <ThemeProvider theme={theme}>
+            ...entire applicaiton will now able to use the theme.
+        </ThemeProvider>;
+    );
+};
+
+
+
+
+
+
+Custom Styles for MUI elements:
+
+    - Using the sx attribute we can directly pass our custom sytles or styles object to any MUI element.
+
+    For Example:
+
+    <Button sx={{mt: 2, backGroundColor: 'red', paddingTop: '20px'}}>Click Me</Button>
+    <Input type='text' sx={{text: 'gray', backGroundColor: "blue"}}/>
+
+
+
+
+Other Important or common MUI elements:
+
+1. <Box>: act like a contianer or <div>.
+2. <Container>: similarly like a container.
+3. <Grid>:  A grid container with 12-column layout also you can speciry yours.
+
+
+
+
+
+
+Material UI Icons:
+
+    - A icons library used along with Material UI.
+    - Provides thousands of icons that we can use along with MUI elements.
+
+    For Example:
+    import {Button} from MUI.
+    import {DeleteIcon} from MUI Icons
+
+    And use:
+    <Button startIcon={<DeleteIcon />}>Delete</Button>
+
+
+
+
+
+
+
+
+By How many ways we can provide Styles to MUI Elements :
+    
+    - Using sx={{}} attribute.
+    
+    - Using styled:
+      Example:
+
+      const CustomButton = styled()()=> ({
+        borderRadius: 20,
+        padding: 6,
+        backGroundColor: 'blue',
+      });
+
+
+      // And can use in this way
+      <CustomButton>Click Me</CustomButton>
+    
+
+    - By createTheme and themeProvider as above.
+    - Using html's style={{}} attribute for insile styling, etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+Ant-Design:
+
+    - Its a already-created, customizeable, high-level, good looking elements javascript library. We can directly import from there and use within our application.
+    - When required we can also customize them with our styles according to us.
+    - Ant Desing we can use with other Javascript frameworks as well like Angular or Vue.js
+
+
+
+
+How can we provide styles to Ant-design elements?
+
+- By using style attribute and by providing a style object within it for inline styling.
+Example: <Button style={{color:'red', backGroundColor: "blue"}}>Click Me</Button>
+
+- By using className attribute for providing styles from a .css file or write tailwind css classes.
+Example: <Button className="shadow-md mt-2">Click Me</Button>
+
+- And similar to MUI we can create custom styles using its createStyles and apply styles to elements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Bootstrap:
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+What is Bootstrap ?
+
+
+    - Bootstrap is a Javascript framework for already created, ready made, customizeable, and responsive elements.
+    - From there we can directly import within our applicaiton and use.
+    - Also we can customize according to us.
+
+
+Can we use Bootstrap or React Bootstrap with React :
+    - With React application we can standard Bootstrap or also React Bootstrap
+    - But its better to use react-bootstrap with React because avoiding DOM conflicts or bugs.
+    - Developers mostly like to use react-bootstrap with React application.
+
+
+
+How to integrate Bootstrap into applicaiton :
+
+    - Install npm install react-bootstrap bootstrap
+    - Then within main.js/index.js file or app.js file at the top import its CSS and use.
+      Like: ==>  import 'bootstrap/dist/css/bootstrap.min.css';
+    
+    - Now bootstrap or react-bootstrap is ready to use into application.
+    - We can directl import elements that we required and use within our application.
+
+
+
+How to style provide custom styles to elements:
+    - As we imported its css within main/index.js or app.js file whie installing Bootstrap into application.
+    - Now we are ready to use similary kind of tailwind css styles or classes we can use bootstrap css classes
+      For example : className=`btn btn-primary`
+
+    - We can also create seperate .css file and apply from there. Like className="header-button". And styles for that .header-button is written in its .css file.
+
+    - Similarly we can use style attribute and provide our custorm style object inside it like style={{color:'red', backGroundColor: 'blac'}}
+
+
+
+
+
+
+
+
+
+
+
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+Why we use Material UI, Ant Design, and Bootstrap kind of libraries/frameworks ?
+
+
+- To consume time and build the UI faster with already created, rich, already tested, and responsive UI elements or components.
+- We need to just import them from their libraries/framework and use within our applciation directly.
+
+
+Why ?
+- In order to design such components manually we have to deal wiht or write that much extra styles/css and code.
+- Using such libraries/frameworks our applications UI will also looks good, cleaner, and responsive.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V-I-M-P
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+How can we add global css variables that we can use anywhere in the application ?
+            OR
+Like if later client ask to change color pallete then replacing at one place it will be get applied every where in the application ?
+
+
+
+    - We can define such important or global styles within the main root level css file that is index.css.
+    - For defining global CSS variables we can do within :root pseudo class inside the index.css
+    - For Example:
+
+    :root {
+        --color-primary: #2563eb;
+        --color-secondary: #4f46e5;
+        --color-background: #ffffff;
+        --color-text: #1f2937;
+
+
+        // declring variables
+        --primary: var(--color-primary);
+        --secondary: var(--color-secondary);
+        --txt: var(--color-text);
+        --bg: var(--color-background);
+
+    }
+
+    
+    - As we have declared these at the top level within index.css. Now we can use it everywhere within our application.
+
+    For Example:
+        - In case we have used Tailwind CSS within our applicaiton ?
+            <button className="text-primary bg-secondary ... etc">Click Me</button>
+
+        - Also in case if we used seperate .CSS files and then apply to our element:
+          Example
+            .our-btn {
+                background-color: var(--primary);
+                color: var(--secondary);
+            };
+
+            <button className="our-btn">Click Me</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Responnsive or Responnsiveness:
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+- We will write media-queries or css for our elements in order to they looks perfect in all the screen sizes or viewports.
+- small, medium, and large screens.
+
+- If used Taiwind css then using sm: , md: , and lg:  we can write responsive styles for our elements of applications.
+
+@media(min-width: 768px){
+    ... write css or styles.
+}
+
+
+@media(max-width: 480px){
+    ... write styles.
+}
+
+
+// in case need to write between two view ports using and operator
+
+@medai(min-width: 768px) and (max-width: 1023px){
+    ... styles.
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V-I-M-P
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+What is AWS S3 ?
+
+
+Ans:
+
+    - Its a claude storage service from Amazon. It act like a huge storage drive on Internet where we can store our files.
+    - In response it will return our uploaded documents url. We can keep those into our database for future use or access.
+    - Instead of storing the files directly into our back-end server. We can use the S3 bucket to store our documents or files.
+
+
+    What is S3 Bucket :
+    - The S3 bucket is that huge container or storage where we can upload our documents.
+

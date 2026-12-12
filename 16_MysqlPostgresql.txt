@@ -1,0 +1,615 @@
+
+
+Usefull Datatypes in PostgreSql:
+
+1. varchar(100/200/300) - text with fixed provided characters.
+2. TEXT    - Unlimited text "Long description...."
+3. INT   -   For storing integers like 50000
+
+4. SERIAL   -   Auto Increment numbers (mostly we used for generating id's).
+
+5. NUMERIC(10, 2)    - Storing numeric with two decimals like  5000000000.00
+
+
+6. DATE   -   For storing Date only like "2026-11-17"
+
+7. TIME   -   For storing Time Only like "10:30:00"
+
+8. TIMESTAMP   -   For storing both date and time  like "2026-11-17 10:30:00"
+
+9. BOOLEAN    -  For storing boolean values true and false.
+
+10. JSONB     -   For storing arrays/objects kind of data.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// CREATE A TABLE:
+
+CREATE TABLE users(
+    id SERIAL NOT NULL,
+    user_name VARCHAR(100),
+    email VARCHAR(100),
+    salary NUMERIC(20),
+    contact VARCHAR(100),
+    isActive BOOLEAN DEFAULT false,
+    permissions JSONB DEFAULT null,
+    createdAt TIMESTAMP DEFAULT NOW()
+);
+
+
+
+
+
+
+
+
+
+
+// INSERT QUERY
+
+INSERT INTO users(user_name, email, salary, contact, isActive, permissions)
+VALUES 
+('first user', 'fu@gmail.com', 6666666666666666, '6554575', true, '[1, 2, 3]'::JSONB),
+('second user', 'su@gmail.com', 6666666666666666, '6554575', true, '{"id": 1, "name": "abc"}'::JSONB),
+('third user', 'tu@gmail.com', 77845474887458874874, '98987898', false, '[{"id": 1, "name": "abc"}, {"id": 2, "name": "pqr"}]'::JSONB);
+
+
+
+
+
+
+
+
+
+
+// Practive with these:
+1. Create database
+2. Connect to database
+3. Create table      - CREATE TABLE
+    a. Alter its one column
+    b. Drop one column
+    c. Add one new column
+    e. Add constraints to a existing column like NOT NULL or set default value
+    f. Remove NOT NULL constraints from a existing column.
+    g. Rename a existing column
+
+4. Insert data       - INSERT INTO
+5. Read data         - SELECT * from
+    a. Select with limit and offset
+
+
+6. Update data
+7. Delete data
+9. Drop table
+10. Drop database
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Practice Joins or relations using forign key and primary key;
+
+Example: 
+
+
+
+CREATE TABLE departments(
+    id SERIAL PRIMARY KEY NOT NULL,
+    dep_name VARCHAR(200),
+    createdAt TIMESTAMP DEFAULT NOW()
+);
+
+
+
+
+INSERT INTO departments(dep_name)
+VALUES
+    ('Forest'),
+    ('Urban'),
+    ('Rural'),
+    ('Civil');
+
+
+
+
+
+
+
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY NOT NULL,
+    emp_name VARCHAR(100),
+    salary NUMERIC(20, 2),
+    dep_details INT REFERENCES departments(id)     // forign key referencing to primary key of departments
+);
+
+
+
+
+
+INSERT INTO employees(emp_name, salary, dep_details)
+VALUES 
+    ('First Emp', 20000, 2),
+    ('Second Emp', 30000, 2),
+    ('Third Emp', 35000, 3),
+    ('Fourth Emp', 35000, null);
+
+
+
+
+// Note: One-to-Many:
+In above employees table these two records:
+('First Emp', 20000, 2), and ('Second Emp', 30000, 2), pointing to a single one record from the parent departments table
+
+Means one parent table record belongs to many records in a child table is called ONE TO MANY relation.
+
+
+
+
+SELECT * FROM employees INNER JOIN departments ON employees.dep_detail = departments.id;
+SELECT * FROM employees LEFT JOIN departments ON employees.dep_detail = departments.id;
+SELECT * FROM employees RIGHT JOIN departments ON employees.dep_detail = departments.id;
+SELECT * FROM employees FULL OUTER JOIN departments ON employees.dep_detail = departments.id;
+
+
+We can also use aliases for table names as:
+SELECT * FROM employees e INNER JOIN departments d ON employees.dep_detail = departments.id;
+
+
+
+
+
+
+
+
+
+CREATED Another table:
+
+CREATE TABLE clerks (
+id SERIAL NOT NULL,
+clerk_name VARCHAR(100),
+emp_details INT REFERENCES employees(id)
+);
+
+
+
+
+
+
+
+// Query getting data from third table --> second table --> Parent table.
+
+SELECT
+c.id AS clerk_id,
+c.clerk_name,
+e.emp_name,
+e.salary,
+d.dep_name 
+FROM clerks c 
+FULL OUTER JOIN employees e ON c.emp_details = e.id 
+FULL OUTER JOIN departments d ON d.id = e.dep_details;
+
+
+
+
+
+
+
+// AFTER CREATING IF WANT TO REMOVE A COLUMN:
+
+ALTER TABLE users
+DROP COLUMN created_at;
+
+
+
+
+
+
+
+
+// AFTER CREATING IF WANT TO ADD NEW COLUMN:
+
+ALTER TABLE users
+ADD COLUMN 
+
+
+
+
+
+
+
+// AFTER CREATING IF WANT TO CHANGE TYPE OF A COLUMN:
+
+ALTER TABLE users
+ALTER COLUMN salary TYPE varchar(200);
+
+
+
+
+
+
+
+// AFTER CREATE SET A DEFAULT VALUE FOR A COLUMN:
+
+ALTER TABLE users
+ALTER COLUMN salary SET DEFAULT 0;     // setting default value to zero.
+
+
+
+
+
+
+
+
+// AFTER CREATING ADD CONSTRAINTS TO A COLUMN:
+
+ALTER TALBE users
+ALTER COLUMN email SET NOT NULL;
+
+
+
+
+
+
+
+
+// AFTER CREATING WANT TO DROP CONSTRAINTS FOR A COLUMN:
+
+ALTER TALBLE users
+ALTER COLUMN user_name DROP NOT NULL;
+
+
+
+
+
+
+
+
+// AFTER CREATING IF WANT TO RENAME A COLUMN:
+
+ALTER TABLE users
+RENAME user_name TO username;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//1. Create Database if not exist
+
+
+Query:
+
+CREATE DATABASE TESTDB;
+
+
+
+
+
+
+After Create use it or move inside it
+
+Query:
+
+USE TESTDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Constraints in MySQL or PostgreSql;
+//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+- Constraints are the rules or validations aplied to culumns of a table while creating that table.
+
+1. NOT NULL - the value for the column is required & should not be null.
+2. UNIQUE   - the value for this column must be unique.
+3. DEFAULT  - allow to set a defalt value for a column.
+
+4. PRIMARY KEY
+5. FORIGN KEY
+
+
+
+
+Example:
+
+Create table users (
+    id int not null,
+    name varchar(200) unique,
+    isAdmin boolean default false or 0, 
+);
+
+
+
+// In the above table id = should not null must be provided
+name = should be unique
+isAdmin = true(1) or false(0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Database Design Questions:
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+What is Normalization ?
+
+
+
+Ans:
+    - Means to avoid duplicate records to be created and avoid mistakes while updating records.
+
+    How can avoid ?
+    - We can add constraints on table columns like not null, unique, Primary Kye and Forign Key.
+
+
+
+
+
+
+
+
+
+
+What are Primary Key and Forign Keys ?
+
+Ans: 
+    Primar Key:
+    - A unique identity for each row.
+    - It cant be null or empty.
+    - One table can have only one Primary Key.
+
+    Forign Key:
+    - It will be reference to another tables primary key.
+    - A table can have multiple forign keys.
+    - A table can also have duplicate forign key's (means same forign multiple records can have).
+    - Later on with the help of Joins it helps to fetch referenced tables data as well along with the response.
+
+
+
+
+
+
+
+
+
+
+
+
+How many types of Relations ?
+
+Ans: 
+    - One-to-One: One single record of parent table related to another single record of child table.
+    - One-to-Many: One single record of parent table related to multiple records of child tables.
+    - Many-to-Many: Many records of parent table related to many records of child table?
+
+
+Note: Do practical practice of the above.
+
+
+
+
+
+
+
+
+
+
+
+
+How would you design a role-based access controls (RBAC) ?
+
+
+
+
+Ans:
+    - For a each User will maintain another table as user_permissons.
+    - Where I will keep permissions assigned to a user and use a forign key constraints to establish relations.
+    - When a particular user logged in we will load all its assigned permissions based on the logged in user id.
+    - We will load the permissions and prevent that user from actions.
+    - We can prevent from front-end side by disabling or hiding the actions fron a user based on his role.
+    - And for the back-end side we can design a handler or middleware kind of that will do that or check like assigned permissions.includes() or not. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+When would you chose a SQL vs NoSQL ?
+
+
+
+Ans:
+    Will chose a SQL database like PostgreSql or MySQL.
+    - If observed in the requirement like the data will required to have complex relationships.
+    - We have Banking, e-commerce, accounting kind of application requirement.
+    - If we need complex reports and JOINs
+
+
+    Will Chose a NoSQL database like MongoDB:
+    - If want to store flexible or nested key value pair kind of data structures.
+    - If we dont have that much complex relationships. etc
+
+
+
+
+
+
+
+
+
+
+
+Difference Between a SQL   vs   NoSQL   database ?
+
+
+Ans:
+    A SQL Database:
+    - It store data in form of table with rows and columns.
+    - Such database use structured query language for manipulating with their data.
+    - Very easy to manage relationships between multiple tables (using primary and forign key constraints).
+
+
+    A NoSQL Database:
+    - It stores data in a flexible key and value pairs manners.
+    - It uses a Non-relational data model. 
+    - Try to know more about.
+    - We can choose it if we have complex nested data to store. { ...{ ... {}}}
+
+
+
+
+
+
+
+
+
+V-I-M-P
+How can you optimize qeuries ?
+
+
+Ans:
+    - There are many ways to optimize our queries.
+    - Like we can use N + 1 query loginc means 1 query for number of records.
+    - We can use relationships or JOINs, etc.
+
