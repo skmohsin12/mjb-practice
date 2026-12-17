@@ -1,0 +1,262 @@
+
+
+
+Flow of deploy or how it works:
+
+
+Clinet Req ---> Route 53 (our-domain.com) ---> Clude Front + SSL Certificate (From ACM) ---> S3 Index.js build file.
+
+
+
+Basically:
+    - When someone hits our app url or domain. The S3 bucket sends the assets, html, js, and css files to the client.
+    - Client means in the clients browser the application DOM get generated and our application with all functionalities will visible in the UI of browser.
+
+    - Thats why deployd apps on S3 called static even if they are dynamic. Because like a EC2 server or our local machine the JS or node.js code will not running.
+
+
+    Note: 
+    - On S3 we can deploy applications like Front-end only and seperate api Back-end.
+    - In order to deploy Full-stack apps like Next.js (with back-end included) / like soilflow app. We can deploy them on AWS Aamplify or EC2.
+        
+
+
+
+
+
+======================================================================================================================
+
+
+How can We deploy React.js app on S3 Manually:
+
+Video included all the steps: https://youtu.be/n7umHf5mKSA?si=Oqsqr_I2oSA_1t6p
+
+
+Step 1: 
+Go to S3 and create new bucket with configuration for hosting static website:
+
+
+
+- Create a new Bucket.
+    - Provide Bucket Name.
+    - Scroll bottom within Block Public Access Settings for this bucket section:
+        - Uncheck the Block all public access : in order to our application should be accessible from anywhere.
+    
+    - Click on Create Bucket and submit.
+
+    - The created Bucket record will be visible within the S3 UI table.
+    - Click on the bucket name of your record.
+
+    - Go to Properties (options visible at top):
+        - Scroll to bottom and Go to Static website hosting section and click on Edit.
+        - Click on Enable radio button more options will be visible.
+        - In Index document input filed type main file within your build that is index.html or confirm by build, go inside and check.
+        - Finally Save Changes.
+
+
+    - Go to Permissions:
+        - If while creating you have not unchecked the Block Public Access then click on Edit go there, uncheck now, and save changes.
+        - In modal type confirm ---> click on Confirm.
+
+        - Then Within Bucket Plolicy - click on Edit - generate new policy and paste there.
+            - To Generate new Policy When you clicket on Edit policy - on editing page where you are pasting policy.
+            - At top right corner two buttons are there Policy Examples (to see example) and Policy Generator (Click on this to generate new one).
+                - There chose options and setting generate new policy copy and paste there.
+                - How to generate new policy shown in this video at 5:04 ===> https://youtu.be/-rCDLzTNcn8?si=y53QykB451e9WieS
+
+
+        
+    
+    - Now in your local go to your project and generate build -- npm run build.
+
+    - Then Click on Objects Option:
+        - upload files button and upload build files. Also upload folders inside build.
+        - Once all the files and folder inside build/dist uploaded.
+
+    - Go back and go to Properties:
+        - At the very bottom within Bucket website endpoint section you will find the url, open that in new tab, you will see our application has live.
+
+
+
+
+
+
+
+
+
+
+
+
+Step 2: Route 53
+
+
+What is Route 53 ?
+
+Ans: 
+    - It a DNS (Domain Name System) provider on AWS.
+    - We can Buy new Domains and also configure purchased domains with other providers like Hostinger/GoDaddy and point them with our AWS deployed application.
+
+
+
+What Route 53 will Do ?
+
+Ans: 
+    - We can buy new domains or transfer existing or purchased from other provider domains.
+    - It points domains to the deployed apps (On S3, EC2, and other services).
+    - We can Create hosted zone for our apps like Public zone (accessible for everyone) or Private Zone (like for internal use for example in a organization/company).
+
+
+
+
+
+
+Steps to perform:
+- Purchase New Domain.
+- If already purchased from other providers like Hostinger/GoDaddy then configure them.
+- Create Records.
+
+
+
+- Click on Get Started.
+- Register a new Domain, follow the steps, and pay for it.
+
+- Now once dome on Route 53 ---> Registered domains table you will see your purchased domain record.
+
+- Now go to Dashboard of Route 53 ---> Click on Hosted Zone and Click on Create record to create new records.
+
+- Records means basically we are telling Route 53 for this purchased domain where to route or send trafic comming on this domain.
+- While creating record it provide dropdown options like 
+    - Select where our app is deployed like S3, EC2, etc Select that.
+    - Then bellow that dropdown it will show list of deployed app like if selected S3 then select your app.
+
+
+- If selected from other Provider then to register those or point those are in this video 7:05 ===> https://youtu.be/n7umHf5mKSA?si=dgzowKlFtNU5gRAr
+
+
+
+
+
+
+
+
+
+Step 3: Amazon Certificate Manager (ACM) Buy SSL Certificate:
+
+
+What is SSL and why we need this :
+
+- To establish secure connectio over client and server.
+- It encrypt before sending clients data to server and same encrypt servers data before sending to client over internet.
+- It will do this encryption using their keys like public key and private keys.
+- Our website will run over secure https and will have a SSL Certificate.
+- SSL stands for Secure Socket Layer.
+
+
+
+
+
+To Buy and assign to our domain:
+
+- Go to Certificate Manager.
+- Click on Request Certificate.
+- Provide your domain name, other details, and finally submit. Your certificate req. will be in pending state.
+- To validate Back to Certificate --> For the UI table click on your certificate name --> Click on Create Record on Route 53.
+- Select your create records (there your above step created records will show) ---> submit/click create Record.
+- Your certificate will be get added to your S3 domain. You can verify it go to S3 --> Hosted zone --> click on your record --> certificate records with type CNAME has been added.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Step 4: Settup Cloude Front
+
+
+
+What is Cloude Front and why do we need this ?
+
+- Cloude Front is a CDN (Content Delivery Network) that delivers our website files and assets to worldwide users with a high speed.
+- Assume we hosted our website in a region like Mumbai - then a user from a different continent or geographical area try to access our site.
+- Then in this case to resolve the delay we will use Cloude Front CDN with deployed apps like on S3, EC2, etc.
+
+- FYI: Behind the scene what will happen when we thype to url of a application browser sends a http request to the server and ask for the assets, html, css, and js files.
+- In response server returns them, browser gathered them together, generate the DOM, and render on it UI.
+
+- Basically Globally serve our website with a high speed, improve loading time and performance.
+
+
+
+
+
+
+Create a Cloude Front Distribution:
+
+
+- Go to Cloude Front ---> Click on Create a CloudeFront distribution.
+- From Origin Domain Choose your S3 bucket ---> set other details to default.
+- IMP thing is from Viewer / View protocol policy ---> choose Redirect HTTP to HTTPS.
+- Choose your domain, your SSL Certificate that you generated from ACM.
+- Finally Click on Create Distribution.
+- Deploying Distribution might be take few mins so wait let it be done.
+
+
+
+
+
+
+
+
+
+
+Step 5: Create/Modify CloudeFront record in Route 53 to route trafic via CloudeFront.
+
+
+- Go back to Route 53 ---> Hosted Zone ---> Your record ---> Click on Create Record.
+- Fill www in field before your domain name.
+- Click on Alias switch.
+- From Route Trafic To dropdown ---> Choose Alias to CloudeFront distribution.
+- Then from bellow search and select your CloudeFront distribution that you have created.
+- Finally click on Create Record and submit.
+
+
+- Now Check on the above CloudeFront has been deployed or not.
+- If deployed then using your domain you will be able to access to your application.
+- Also you will see your app will be running over a https protocol, also you can see the connection is secure and see the certificate.
+
+
+
+
+
+
+
+
+
+
+
+The whole steps are in this Video ===> https://youtu.be/n7umHf5mKSA?si=2_-hjSvGlrhrRePp
+
+Also in this Video ===> https://youtu.be/-rCDLzTNcn8?si=lTj45SSrMTW4xDMc 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+How can we debug a deployed app on S3 + CloudeFront if any error occurs ?
