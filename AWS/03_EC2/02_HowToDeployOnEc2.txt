@@ -1,0 +1,308 @@
+
+
+Steps:
+
+1. Create and launch new EC2 instance.
+
+2. While creating generate and download Key Pair file to login on our EC2 virtual Machine.
+
+
+
+
+
+
+
+
+
+A. Create and Launch EC2 instance:
+
+- Provide instance name.
+- Select Server Configurations like O.S Variant, Storage, Memory/RAM, etc.
+    - OS (Mac, Windows, Linux Variants (Ubuntu, Red Hat, Debian, etc)). This also called Machine Image or Amazon Machine Image(AMI).
+    - Select Memory, Storage, etc. We can select this from Instance Type dropdown: like t3.micro
+
+
+
+
+
+
+B. While creating generate and download Key pair file to login into our ECT virtual machine.
+
+- Click on Create New key pair - a modal form will open.
+- Provide Key pair name.
+- Select Key pair Type: RSA
+- Select key pair file format: .pem to use with SSH (Secure Shell to connect and control other computer using internet).
+- Click and submit that motal form a .pem file with the your provided name will be get downloaded.
+
+
+
+
+
+C. While generating Define Network Settings:
+
+- We can select Allow SSH trafic Anywhere. In order to get in within instace using SSH and do deployment.
+- We cal also Select Allow HTTPS trafic from the internet - In order to when deployed and assigned a IP address using that access our deployed applicaiton.
+- We cal also Select Allow HTTP trafic from the internet - In order to when deployed and assigned a IP address if our application has deployed on a http port then using that access our deployed applicaiton.
+
+- From the above steps behind the scene within our EC2 machine's firewall it use:
+    Port 22 for Connect using SSH
+    Port 443 for Connect over a HTTPS url or connection. 
+    Port 80 for Connect over a HTTP url or connection. 
+
+
+
+
+D. Finally Click on Launch Instance: - Our instace will be created and get launched.
+
+
+
+E. Now go to Instances and within the Instances Table your recently Launched instance will be displayed in Running State.
+- You will see this within step III image.
+
+
+
+
+
+
+F. Generate One Elastic IP and assigned to our running EC2 instace:
+
+- Go to Network & Security : Within Left side menu bar Scroll to bottom.
+- Click on Elastic IPs.
+    - Generate new IPv4 IP address using Allocate Elastic IP address Button
+    - Once generated the IP address will show within Elastic IP Table record.
+    - Select that record using it first check-box.
+    - Then from Action dropdown Select Assosiate Elastic IP address.
+    - A new form will be opened.
+
+    Step 4: image
+    - Here from Instances dropdown chose your EC2 instance.
+    - Click and submit this form.
+    - This IP will be get assigned to your instance. Go to Instances page, refresh it, within your instance record you will se that IP will be assigned to your instance.
+
+
+
+
+
+
+
+
+G. Connect or get in within your EC2 instance using SSH or using 
+
+- There are two ways we can connect using SSH.
+    1. We can click on Connect --> Connect --> in the browser it self it will open SSH terminal.
+    2. If want to do from local then in downloads folder where that .pem file was or you can copy that file to a different location and there you can open Git Bash or terminal to connect with EC2.
+        - Using this command we can connect ==> ssh -i "your-key.pem" ubuntu@your-ec2-public-ip
+
+    - If selected option 1 then no need to connect from local. You can proceed steps after.
+
+
+
+
+Ports:
+- 22 (For SSH).
+- 80 (To connect over a http)
+- 443 (To connect over a https)
+- 5000 (For Back-end in server local) - Optional.
+- 3000 (For Front-end in server local) - Optional.
+
+
+
+F. Update and Install our EC2 Server Dependancies (Enginx, PM2, Git, Node.js, etc) :
+
+    - Update and Upgrade server first :
+        I. sudo apt update
+        II. sudo apt upgrade -y
+
+    - Install nginx:
+        Cmd1:  sudo apt install nginx -y
+
+        - Engin-x will be the host of our our web server to serve our deployed applicaiton over internet.
+        - I handle incoming request comming via ports: 80/443 (http/https).
+        - It will do reverse proxy (means distribute incoming requests over multiple server instances)
+
+
+
+
+
+    - Install PM2 (Process Manager):
+        Cmd: sudo npm install -g pm2
+
+        - It is required to auto-restart when app was crashed, start on EC2 server re-boot, commands to see logs in SSH terminal.
+
+    
+    - Install Node.js
+        Cmd1: curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+        Cmd2: sudo apt install nodejs -y
+
+        Check Node & Npm versions: node - v & npm - v
+
+    - Install Git
+        Cmd: sudo apt install git -y
+
+
+
+
+
+
+G. Clone your project, go inside, install node_modules, create a .env file using nano editor:
+    -  git clone https://github.com/yourusername/yourproject.git
+
+    - While cloning first time it will ask for your github username and password.
+    - User name will be your. But password will not github account generate one new:
+        - Click on Profile --> settings --> scroll left-bottom and choose developer settings --> Personal access token --> Token (classic) --> Generate new token --> Generate new token (classic) --> copy generated token and past in SSH terminal. 
+        - Now your project will be get cloned.
+        - For more see this vide reference steps ==> https://youtu.be/2o7oREOAD8A?si=YuXl7zDlDr_GTGo6
+
+    - check folders using ls or ls -la command 
+
+    - cd yourproject
+
+    - npm i or npm install
+
+    - Create a .env file using nano editor:
+        Cmd: nano .env
+
+        - A nano editor or basically your .env file will get open.
+        - Copy all your .env file from your local and past here.
+        - Then press Ctrl + o = to save the file.
+        - Then Ctrl + x  =  to exit from the env file and nano editor.
+
+        - Now using ls  or ls -la command check a .env file showing or not along with others.
+
+
+
+        Also using AWS Elastic Beanstalk: UI Based env service. 
+        - Go To Elastic Beanstalk --> Environments --> Chose your EC2 app --> Configuration
+        - Within Environment Properties we can add.
+        - Our deployed application wherever we used process.env.ENV_KEY it will read without a .env file.
+        - You can see this inside Step 5 image.
+
+
+
+
+
+
+
+
+H. Start Enginx:
+
+- Start our application using nginx:
+    Cmd:  sudo systemctl start nginx
+
+
+
+
+
+
+
+I. Configure Enginx:
+
+- We can add our configurations within nginx configuration file using nano editor.
+    Cmd: sudo nano /etc/nginx/sites-available/default
+
+- When opened there will be a default code within nginx config file.
+- Manually remove all the code and paste the following yours.
+
+- Or you can also generate the code using AI:
+
+server {
+    listen 80;
+    server_name _;
+    location / {
+    root /home/ubuntu/yourproject/frontend/build;
+    index index.html;
+    try_files $uri /index.html;
+    }
+    location /api {
+    proxy_pass http://localhost:5000;
+    }
+}
+
+
+or 
+
+server {
+    listen 80;
+    server_name place_your_servername_here;
+    location / {
+        proxy_pass http://127.0.0.1:5000;   // this will === localhost:5000  & port number according to your running server port 5000, 4000, etc.
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        ... etc.
+        see from video tutorial: https://youtu.be/2o7oREOAD8A?si=FEoIyNfSfmZM-lQB 
+    }
+}
+
+
+- Then press Ctrl + o then enter to save the changes ==> then Ctrl + x to exit from nano editor.
+
+
+
+
+
+
+
+
+
+J. Re-Start EngineX:
+
+- Re-Start our application using nginx:
+    Cmd:  sudo systemctl restart nginx
+
+
+
+
+
+
+
+
+
+K. Finally Start application using PM2:
+
+    Cmd: pm2 start index.js // here replace the main file name.
+
+
+- Now your application is live go to http://your_ec2_ip/api/health  you will see response.
+
+
+
+
+
+
+
+
+
+
+Video Tutorial Links
+
+Latest Deploy a MERN APP on EC2:  https://youtu.be/da0W5IQXGS8?si=fz-j_WnMGDWJp4WH
+
+
+
+
+5 Month old:
+
+Deploy react-application on EC2 ==> https://youtu.be/ZRKjJ8xGsts?si=lcn8HmpFPMBDhIS_
+ 
+Deploy Node.js application on EC2 ===> https://youtu.be/2o7oREOAD8A?si=sgjSwv_hl4hFFoJ3
+ 
+Deploy Mern Stack application on EC2 ===> https://youtu.be/Iz35_w492w4?si=49rFm_5Md08iRQ6L
+
+
+
+
+
+
+
+
+
+
+
+
+
+Check for:
+
+1. How can we re-deploy after some changes? you will get in maching - pull latest changes - npm i - restart the server.
+2. How can we debug our deployed application? if any error occured or how can we see the logs ? 
+3. How can we do CICD - using github actions ?

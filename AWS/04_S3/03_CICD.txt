@@ -1,0 +1,150 @@
+
+
+How can we create CICD Pipeline for deployed apps on S3 + CloudeFront.
+
+
+
+
+- We will write CICD Pipeline .yaml files inside   your_project/.github/workflows/dev-deploy.yaml
+
+
+- Basically when any new commit or changes reflected or merged into targated branch this .yaml file script will execute and our auto-deployment will happen.
+- We can see this inside Actions of your Github account.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================
+
+Example .yaml file to deploy on AWS S3:
+
+
+
+
+name: CI/CD Deploy to Development      // the job name.
+
+on:
+  push:
+    branches:
+      - development/uat/prod  # Triggers whenever code is pushed to the mentioned branch it will start the deployment.
+
+
+// giv the permission to read the repository.
+permissions: 
+    contents: read
+
+
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest  // here we have defined use latest ubuntu version for deployment - this will be temporary machine for deployment provided by Github.
+
+    steps:
+      # 1. Download the lates code to the github runner - Check out your repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Set up Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'   // this might cache the node_modules for future deployment as well.
+
+      # 3. Install dependencies and build the React app
+      - name: Install dependencies
+        run: npm ci   or want to install with lagacy  use --> npm ci --legacy-peer-deps   - the npm ci === npm i but much faster.
+
+      - name: Build React app
+        run: npm run build
+        # Note: If using Vite, output is 'dist'. If using Create React App, output is 'build'.
+        env:
+          REACT_APP_API_URL: ${{ secrets.REACT_APP_API_URL / GOOGLE_MAPS_KEY }} # Optional: pass build-time env variables if required
+
+      # 4. Configure AWS Credentials
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}  // your aws account user secret key
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}   // your aws account user access key
+          aws-region: ap-south-1 # Replace with your bucket's region    // put the region that you have used at you AWS bucket.
+
+      # 5. Sync build folder with S3 bucket
+      - name: Deploy to S3
+        run: aws s3 sync ./build s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete    // delete existing build files from S3 and upload all new.
+        # Change './build' to './dist' if your project uses Vite
+
+      # 6. (Optional) Invalidate CloudFront cache so users see updates immediately
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"
+
+
+
+
+
+
+- Now as you merged any new commit or changes into targated branch.
+- Then this .yaml file script will get executed.
+- You can see this inside Actions tab of your Github account.
+
+- To see the status or to debug you can click on the workflow or deployment if it has failed.
+- You will fine at which step it has failed or also you will be able to find the reason to resolve.
+- Once resolve on Github there click on Re-run all jobs. It will re-start the same deployment.
+- Once done in your application you will se the changes are reflected. 
+
+
+
+
+
+Note:
+    - All the secret keys or variables that you are using inside the .yaml file like
+        - secrets.REACT_APP_API_URL
+        - secrets.AWS_ACCESS_KEY_ID
+        - secrets.AWS_SECRET_ACCESS_KEY
+        - secrets.secrets.AWS_S3_BUCKET_NAME
+
+    
+    - You can define inside Settings (The last one option in line Code, Issues, PR, Actions, ...Settings).
+    - Settings --> Secrets and variables (from left menu bar) --> Choose Actions --> Then inside Repository secrets.
+    - Similar to key value pair key will be that you have used inside .yaml file and value will be your.
+    - In .yaml file secrets.YOUR_KEY will read them like process.env.KEY_NAME.
+
+
+
+
+
+
+
+
+
+Video Tutorial see in this ===> https://youtu.be/D-A7tDlfSUg?si=7sniG6L78_fiZXIs
+
+
+Next js on S3 + Cloude Front then CICD ==> https://youtu.be/FWX3USnXR4c?si=YXjiI3HhqppMEvFu
+

@@ -1,0 +1,39 @@
+
+
+What is AWS S3 ?
+
+
+Ans:
+
+    - Its a cloude storage service provided by Amazon.
+    - It act like a huge storage drive over the Internet where we can store our files, media, and stuffs.
+    
+    - If uploaded using a SDK + Node.js app then in response it will return the uploaded files aws url. We will keep those url into our DB for accessing uploaded files for future use.
+
+    - Even also if we upload files using S3 UI also if we click specific file for each we will have the url to access that file.
+
+
+
+
+
+
+What is S3 bucket in S3 ?
+
+Ans: 
+
+    - A S3 bucket is actually that storage where we are uploading files and medial.
+    - We cannot directly upload on S3. Instead we create seperate buckets on S3 and upload files and media in that.
+
+    - We can upload on S3 below kind of things:
+
+        - Media files:  like audio, video, images.
+        - Dcouments like:  Pdf, word/excel, .csv, json, xml, etc.
+        - Zip and archives:  Zip, Tar, etc.
+        - Website Assets: HTML, CSS, JS, for static website hosting.
+
+
+    - It also support static website hosting. Means we can deploy our React application using S3 + CloudeFront.
+
+
+
+
