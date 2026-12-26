@@ -26,11 +26,16 @@ How can we create CICD Pipeline for deployed apps on S3 + CloudeFront.
 
 
 
+Note: 
+  - We required our targated Cloude like in our Case AWS (its S3 + CloudeFront, EC2, etc) needs to trust Github Actions.
+  - So the credentials we using ${{secrets.AWS_ACCESS_KEY_ID || secrets.AWS_SECRET_ACCESS_KEY}} inside IAM for that user we have to enable access permissions for S3 or any other we want to.
+  - Then only CICD Pipeline using Github Actions will work.
 
+  - Inside IAM --> Give access permission --> Generate key and secret ---> and use inside .yaml file.
 
-
-
-
+  - On our Github repo we will place access secrets inide Settings --> Secrets and variables ---> Actions.
+  - And our CICD .yaml file reads them using ${{secrets.KEY_NAME}}.
+  - We should never puts the secrets directly inside the .yaml file. 
 
 
 

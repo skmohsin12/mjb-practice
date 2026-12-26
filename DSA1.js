@@ -143,12 +143,13 @@ for(let i = 0; i <= sortArr.length; i++){
 
 // In order to sort a Array in rev or descending order using buble sort method you know about it run loop revrse and the if condition.
 
-let ffArr = [10, 4, 20, 6];
+let ffArr = [2, 6, 8, 20, 3, 26];
 
+// all will remain same
+for(let i = 0; i <= ffArr.length; i++){
+    for(let j = 0; j <= ffArr.length - 1; j++){
 
-for(let i = ffArr.length; i >= 0; i--){
-    for(let j = ffArr.length - 1; j >= 0; j--){
-
+      // just replace > to < in bellow if condition only
         if(ffArr[j] < ffArr[j + 1]){
             let temp = ffArr[j];
             ffArr[j] = ffArr[j + 1];
@@ -1398,7 +1399,7 @@ console.log('Result: ', newArr);
 
 
 
-
+// You can also do this using two pointer approach
 
 
 
@@ -1514,7 +1515,7 @@ console.log('Dup Elem: ', dupEle);
 
 // Find the second-largest number
 
-const numbersArr = [10, 20, 40, 30, 40, 50];
+const numbersArr = [10, 20, 40, 30, 50];
 
 
 // Sort the array
@@ -1585,44 +1586,6 @@ console.log('Result: ', res);
 
 
 
-
-
-
-
-
-
-
-
-
-
-// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
-//Find the maximum occurring element
-
-const numArr = [1, 2, 2, 3, 3, 3, 4];
-
-const arrOcc = {};
-
-for(let elem of numArr){
-    if(!arrOcc[elem]){
-        arrOcc[elem] = 1;
-    }else {
-        arrOcc[elem] += 1;
-    };
-};
-
-let max = 0;
-let maxOcc = 0;
-
-for(let key in arrOcc){
-    if(maxOcc < arrOcc[key]){
-        maxOcc = arrOcc[key];
-        max = key;
-    };
-};
-
-
-console.log('Result: ', max);
 
 
 

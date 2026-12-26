@@ -1,0 +1,163 @@
+
+
+==> Similarly using Route 53 we can buy domain and assign to a running EC2 server instace.
+==> Similarly to we can buy a SSL certificate for our domain and can assign it to our domain thats in Route 53.
+- Using same steps that you will follow to assign a domain to deployed React App on S3.
+
+
+
+
+Steps after you created a EC2 instace, cloned, and deployed on a EC2 instace.
+
+
+
+Step 1: Assign a Elastic IP:
+
+- As the default IP address of a Running EC2 instace will change when the server will restart or re-boot.
+- To avoid this we will create a permanent Elastic IP and assign to our machine.
+
+- Select Network and Security > Elastic IP.
+- Click on Allocate Elastic IP address dropdown button (top right corner) > Click Allocate.
+- New Elastic IP record will be get created.
+- Select that record > Click Actions > Associate Elastic IP address > then assign it to your running EC2 machine/instace.
+
+
+
+
+
+
+
+Step 3: Set inbound rules in order to your EC2 server will listen and response on http and https ports (for example http://203.0.223.10) your ip.
+
+- Click on your EC2 instace record.
+- Go to its Security Tab > Click on Security Group.
+- Click on Edit inbound rules and ensure for the following its enable.
+    - Type: HTTP | Port: 80 | Source: 0.0.0.0/0 (allow from anywhere).
+    - Type: HTTPS | Port: 443 | Source: 0.0.0.0/0 (allow from anywhere).
+
+
+
+
+
+
+
+
+
+Step 4: To your purchased domain assign that IP.
+
+- To your purchased domain (from Route 53, GoDaddy, CloudeFlare, Hostinger, etc).
+- Here we are considering from Route 53:
+
+- Goto Route 53 > Hosted Zones > click your purchased domain name.
+- Click on Create Record and enter.
+
+- Click on your domain and add records like:
+    - Record name: leave blank.
+    - Record Type: A or CNAME
+    - Value or Points to: Paste your EC2 servers IP here (e.g., 203.0.113.10).
+    - Click on Create Records.
+
+- Recommended Create a socend record for www:
+    - Record name: www (after the input there will be yourdomain.com text visible).
+    - Record Type: CNAME
+    - Value or Points to: Paste your EC2 servers IP (e.g., 203.0.113.10) or domain example.com - confirm once.
+
+
+
+
+
+
+
+
+
+Step 5: Settup nginx and tell it if trafic came to your domain then divert it to running server on its Elastic IP.
+- Also app like Node.js (will run on ports like 5000, 8080, or any your provided) and Ract.js app (like on 3000) in local EC2 machine.
+- Then instead of users to type that port number after domain like www.yourdomain.com/8080 or 3000.
+- We can do this within nginx config file and tell it if trafic came to a domain then divert it to the app that is running on its localhost:8080 or 3000.
+
+
+- FYI: The sude prefix means (Superuser Do) - like for permissions or it tells linux this particular things are performing by super user or admin like in windows cmd run as adminstrator.
+
+
+- Create nginx config file using nano edito or vim editor:
+    - Cmd: sudo nano or vim /etc/nginx/sites-available/yourdomain.com
+
+    - In that paste following kind of configurations save and exit.
+
+
+    server {
+        listen 80;
+
+        // here will provide our purchased domain name.
+        server_name yourdomain.com https://yourdomain.com;
+
+        location / {
+            proxy_pass http://localhost:3000; // here basically we are telling if trafic came to domain divert it the app that is running in its EC2 localhost: 3000
+
+            // following are the additional headers.
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_cache_bypass $http_upgrade;
+        }
+    }
+
+
+
+
+// Now your app will be acceible using your domain name.
+
+
+===================================================================================================
+
+
+- You can buy a SSL certificate from ACM (Amazon Certificate Manager) and assign to your domain.
+
+
+
+- Also you can buy free SSL certificates  from  ==> Certbot    and enable it to your domain using nginx.
+
+
+
+Stpes: For free SSL Certificate from Certbot.
+
+
+1. Install Nginx & Certbot
+sudo apt update && sudo apt install nginx certbot python3-certbot-nginx -y
+
+
+
+
+
+2. Create Nginx config
+sudo tee /etc/nginx/sites-available/example.com > /dev/null <<EOF
+server {
+    listen 80;
+    server_name example.com https://example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host \$host;
+        proxy_cache_bypass \$http_upgrade;
+    }
+}
+EOF
+
+
+
+
+
+3. Enable site & reload Nginx
+sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl restart nginx
+
+
+
+
+
+4. Install free HTTPS certificate
+sudo certbot --nginx -d example.com -d https://example.com
