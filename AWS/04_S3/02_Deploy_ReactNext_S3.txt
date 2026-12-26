@@ -260,3 +260,16 @@ Also in this Video ===> https://youtu.be/-rCDLzTNcn8?si=lTj45SSrMTW4xDMc
 
 
 How can we debug a deployed app on S3 + CloudeFront if any error occurs ?
+
+- Almost all runtime errors are happen inside the users browser.
+- So we can inspect and see the logs inside the Console Tab of browsers devtools.
+- Similarly if error arrive due to a Network call then we can also check them inside Network Tab. It will show the API's, their passed payload, their response, etc. We can do then accordingly.
+- The Application Tab let us to check about dependant localStorage, sessionStorage, cookies, etc.
+
+- We can enable the CloudeFront logs and can see those logs inside Amazon CloudeWatch Logs.
+- To debug applications CloudeWatch Logs is the easiest way to see.
+- On CloudeWatch for a specific application we can create a log group.
+- Inside CloudeWatch ---> Logs ---> Log groups ---> Open your applications log group to see logs.
+
+
+- Within application we can create a Error Boundary component instead of showing a blanck page when application is crashed we can show that error Boundary UI to users.

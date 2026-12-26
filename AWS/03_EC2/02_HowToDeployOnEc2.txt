@@ -2,22 +2,14 @@
 
 Steps:
 
-1. Create and launch new EC2 instance.
-
-2. While creating generate and download Key Pair file to login on our EC2 virtual Machine.
-
-
-
-
-
-
 
 
 
 A. Create and Launch EC2 instance:
 
+- Go to instances, click on Launch Instance button (top right corner) - make sure your nearest region must be selected there (For example Mumbai).
 - Provide instance name.
-- Select Server Configurations like O.S Variant, Storage, Memory/RAM, etc.
+- Select Server Configurations like O.S Variant, Instance Type, Storage, Memory/RAM, etc.
     - OS (Mac, Windows, Linux Variants (Ubuntu, Red Hat, Debian, etc)). This also called Machine Image or Amazon Machine Image(AMI).
     - Select Memory, Storage, etc. We can select this from Instance Type dropdown: like t3.micro
 
@@ -28,6 +20,7 @@ A. Create and Launch EC2 instance:
 
 B. While creating generate and download Key pair file to login into our ECT virtual machine.
 
+- This will be important file so keep it safe (otherwise next time without this you will not be able to connect via local SSH or CICD .yaml file).
 - Click on Create New key pair - a modal form will open.
 - Provide Key pair name.
 - Select Key pair Type: RSA
@@ -66,18 +59,21 @@ E. Now go to Instances and within the Instances Table your recently Launched ins
 
 F. Generate One Elastic IP and assigned to our running EC2 instace:
 
-- Go to Network & Security : Within Left side menu bar Scroll to bottom.
+- The default assigned ip to your launched instance will change when machine will restart or reboot.
+- To avoid this we will create a constant elastic IP and assigned to our EC2 instace.
+
+- From Network & Security : Within Left side menu bar Scroll to bottom.
 - Click on Elastic IPs.
     - Generate new IPv4 IP address using Allocate Elastic IP address Button
     - Once generated the IP address will show within Elastic IP Table record.
-    - Select that record using it first check-box.
+    - Select that record using its first check-box.
     - Then from Action dropdown Select Assosiate Elastic IP address.
     - A new form will be opened.
 
     Step 4: image
     - Here from Instances dropdown chose your EC2 instance.
     - Click and submit this form.
-    - This IP will be get assigned to your instance. Go to Instances page, refresh it, within your instance record you will se that IP will be assigned to your instance.
+    - This IP will be get assigned to your instance. Go to Instances page, refresh it, within your instance record you will se that IP will be assigned to your instance - there now your assigned IP will show.
 
 
 
@@ -88,9 +84,9 @@ F. Generate One Elastic IP and assigned to our running EC2 instace:
 
 G. Connect or get in within your EC2 instance using SSH or using 
 
-- There are two ways we can connect using SSH.
-    1. We can click on Connect --> Connect --> in the browser it self it will open SSH terminal.
-    2. If want to do from local then in downloads folder where that .pem file was or you can copy that file to a different location and there you can open Git Bash or terminal to connect with EC2.
+- There are two ways we can connect using from Local terminal/Git Bash SSH (Secure Socket Shell) and directly EC2 instance connect (in broswer terminal).
+    1. We can click on Connect --> Choose EC2 Instance Connect --> Click on Connect --> in the browser it self it will open a terminal that is already connected to your EC2 machine no need that .pen file.
+    2. From local SSH - If want to do from local then in downloads folder where that .pem file was or you can copy that file to a different location and there you can open Git Bash or terminal to connect with EC2.
         - Using this command we can connect ==> ssh -i "your-key.pem" ubuntu@your-ec2-public-ip
 
     - If selected option 1 then no need to connect from local. You can proceed steps after.
@@ -102,8 +98,6 @@ Ports:
 - 22 (For SSH).
 - 80 (To connect over a http)
 - 443 (To connect over a https)
-- 5000 (For Back-end in server local) - Optional.
-- 3000 (For Front-end in server local) - Optional.
 
 
 
@@ -159,6 +153,8 @@ G. Clone your project, go inside, install node_modules, create a .env file using
 
     - npm i or npm install
 
+
+
     - Create a .env file using nano editor:
         Cmd: nano .env
 
@@ -180,6 +176,9 @@ G. Clone your project, go inside, install node_modules, create a .env file using
 
 
 
+Note: To edit a existing created file using both nano or vim editors you can.
+    - vim index.js  // it will open your index.js file you can eidt it
+    - vim .env   // it will open your .env file 
 
 
 
@@ -198,6 +197,7 @@ H. Start Enginx:
 I. Configure Enginx:
 
 - We can add our configurations within nginx configuration file using nano editor.
+- There need to create or modify existing nginx file on the following location. 
     Cmd: sudo nano /etc/nginx/sites-available/default
 
 - When opened there will be a default code within nginx config file.
@@ -207,13 +207,14 @@ I. Configure Enginx:
 
 server {
     listen 80;
-    server_name _;
+    server_name _;   // you if you have domain provide its name i.e., fintracking-bc.com or www.example-server.com
     location / {
     root /home/ubuntu/yourproject/frontend/build;
     index index.html;
     try_files $uri /index.html;
     }
     location /api {
+        // here we are saying if to nginx coming trafic on above domain or assigned IP divert to the app which is running on port 5000 of EC2 instace (within it local environment like our local).
     proxy_pass http://localhost:5000;
     }
 }
@@ -261,6 +262,9 @@ J. Re-Start EngineX:
 K. Finally Start application using PM2:
 
     Cmd: pm2 start index.js // here replace the main file name.
+
+    - You can also see logs here as well
+        Cmd: mp2 logs - it will show you terminal logs like (connected to db, error, etc).
 
 
 - Now your application is live go to http://your_ec2_ip/api/health  you will see response.

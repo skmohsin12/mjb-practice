@@ -52,3 +52,15 @@
 
 
 // 3. Recently Visited: Here our recently visited services will show. From here also if present we can select or go.
+
+
+
+
+
+
+
+
+
+// We can see our used services cost and charges from Amazon to use from Billing and Cost Management
+    // Amazon Billing and Cost Management  service.
+
