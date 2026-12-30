@@ -1,0 +1,9 @@
+
+
+AWS CloudeTrail :
+
+- CloudeTrail logs our AWS account activities.
+- Like we have created different roles using AWS IAM and allowed them to come into our account and perform operations (like usually in a team work).
+
+- Then it logs about all activities like which user came and created a new S3 Bucket, EC2 instance, Deleted something, etc all such kind of
+

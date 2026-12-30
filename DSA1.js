@@ -1320,6 +1320,8 @@ console.log('Result: ', arr);
 
 for(let i = 0; i < arr.length; i++){
     for(let j = 0; j < arr.length - 1; j++){
+
+        // just here put arr[j + 1] only - instead of arr[j].
         if(arr[j + 1] === 0){
             let temp = arr[j];
             arr[j] = arr[j + 1];
@@ -1651,6 +1653,40 @@ const rotateArr = (num, arr) => {
 
 console.log('Result: ', rotateArr(3, arr))
 
+
+
+
+
+
+
+
+
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+// What will be the result
+
+const number = {
+    x: 1,
+    y: 2,
+    sum(){
+        return this.x + this.y;
+    },
+};
+
+
+const reslt = number.sum;
+
+console.log('Check: ', reslt());  // it will print NaN - Because in sum() method it will treat this.x and this.y as undefined.
+
+
+
+
+// To resolve this we have to call sum using Bind() method and pass number as its first argument.
+// You know purpose of Bind() - how it works.
+
+const reslt2 = number.sum.bind(number);
+
+console.log(reslt2()); // Now it will pring 3.
 
 
 
