@@ -1,3 +1,51 @@
 
 
 
+- Deplolying Node.js app on EC2 instance, assing elastic ip, assign domain, assign SSL certificate, etc all steps will remain same or unchanged.
+
+
+Github repo ==> 
+Settings (last tab) ==> 
+From left menu bar scroll bottom and expand Secrets and Variables
+Select Actions ==> Click on New repository Secrets button to add key value pair of Github Secrets.
+
+
+
+
+
+===================================================================================================
+
+Example: One .yaml file to enable CICD Pipeline using Github Actions for deployed app on EC2.
+
+
+Inside .github/workflows/uat-deploy.yml
+
+
+
+
+
+
+
+name: Deploy Node.js App to EC2 // job name
+
+on:
+  push:
+    branches:
+      - main  # Target branch name - Triggers deployment when you push to the mentioned branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest   // saying use github ubuntu machine for deployment
+
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}               // this will be the assigned public or elastic ip address of your EC2.
+          username: ${{ secre   ts.EC2_USER_NAME }}   // this will be (ubuntu) in case we selected Ubunto machine while setup EC2 instance for others like windows, or any other ask chatgpt or google what will be.
+          key: ${{ secrets.EC2_SSH_KEY }}             // here we can get from the downloaded .pem file (open that with any text editor) or in downloaded location open terminal and run cat your-key.pem   -  then copy all from first dash to last dash (everything). Most comonly chose second terminal option to extract key.
+          script: |
+            cd /home/ubuntu/your-app-folder           // go inside your application folder
+            git pull origin main/your_targated_branch_name      // pull latest changes from the targated branch
+            npm install --production                  // do npm i
+            pm2 restart all                           // re-start the server

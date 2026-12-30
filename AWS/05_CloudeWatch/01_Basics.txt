@@ -1,0 +1,37 @@
+
+
+CloudeWatch:
+
+- Its a central loging syste.
+- We can configure CloudeWatch with out deployed applications on services like EC2, AWS Lambda, ECS, EKS, etc.
+- And we can see our applications logs here on CloudeWatch.
+
+
+
+In case applications deployed on EC2:
+- When machine will re-boot or restart then might be the PM2 logs we might be lost.
+- Then instead we can use and configure Amazon CloudeWatch with our EC2 instance.
+- CloudeWatch will read the PM2 logs files and stream them.
+
+
+Alarm System:
+- Also we can use CloudeWatch alarm system on events like app crashed or specified error happen send email notification about to all developers in the team.
+
+Metrics:
+- On CloudeWatch we can also see Metrics like our EC2 machine CPU usage, memory utilization, etc.
+
+Alarm for Billing:
+- Also we can set alarm or notifications in situations like our plan or budget exausted or we used 80% of its then send email notifications, etc.
+
+
+
+
+
+
+
+
+Note: For deployed Lambda functions on AWS Lambda - in CloudeWatch it will auto enabled or we will get the logs there.
+
+
+Example video tutorial:
+https://youtu.be/L8qt9Pse0-U?si=_PJc8geyFuI2oHME

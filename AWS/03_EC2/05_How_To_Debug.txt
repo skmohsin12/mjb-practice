@@ -1,0 +1,52 @@
+
+
+How can we debug our deployed Node.js app on EC2 ?
+
+
+
+
+
+1. We can check PM2 logs (using SSH or Borwser EC2 Connect terminal).
+    - Cmd: pm2 logs
+
+
+    - To see a specific applications logs
+        Cmd: pm2 logs your-app-name
+            or
+
+            pm2 logs your-app-name --err --lines 100 // means show last 100 lines of logs
+
+
+
+
+
+
+2. If our applications is showing (502 Bad Gateway) error - We can check our back-end server is still live or not or we can check nginx logs.
+    - In our server we can create a specific health check api using that.
+
+    - Check nginx error logs:
+        Cmd: sudo tail -n 50 /var/log/nginx/error.log
+
+
+
+
+
+======================================================================
+
+
+3. We can configure CloudeWatch with our EC2 and see the logs there as well.
+
+- When machine will re-boot or restart then might be the PM2 logs we might be lost.
+- Then instead we can use and configure Amazon CloudeWatch with our EC2 instance.
+- CloudeWatch will read the PM2 logs files and stream them.
+
+Alarm System:
+- Also we can use CloudeWatch alarm system on events like app crashed or specified error happen send email notification about to all developers in the team.
+
+Metrics:
+- On CloudeWatch we can also see Metrics like our EC2 machine CPU usage, memory utilization, etc.
+
+Alarm for Billing:
+- Also we can set alarm or notifications in situations like our plan or budget exausted or we used 80% of its then send email notifications, etc.
+
+
